@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta http-equiv="content-type" content="text/html;charset=utf-8" />
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title></title>
+<meta name="description" content="">
+<link rel="stylesheet" href="../../blog/assets/blog4bea.css?v=20261001">
+<link rel="stylesheet" href="../../docflow/tools/tools4bea.css?v=20261001">
+<link rel="stylesheet" href="../privacy/pp4bea.css?v=20261001">
+<link rel="stylesheet" href="../tools-shared4bea.css?v=20261001">
+<link rel="stylesheet" href="../../assets/site-chrome30f4.css?v=3">
+<script defer src="../../assets/funnel5e1f.js?v=2"></script>
+<script defer src="../../_vercel/insights/script.js"></script>
+<script async src="../../../pagead2.googlesyndication.com/pagead/js/adsbygooglecfc1.js?client=ca-pub-6016208251876595" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<main>
+  <div class="container">
+   
+  
+    <section class="section tl-tool">
+      <div class="workspace">
+
+        <div class="ws-head"><div><h2>Build your privacy policy</h2>
+          <p>Answer a few questions and your policy builds live. Only what you select is included.</p></div>
+        </div>
+
+        <div class="pp-layout">
+          <div class="pp-form-col">
+            <div class="pp-steps" id="ppSteps" role="tablist"></div>
+            <form id="ppForm" autocomplete="off" onsubmit="return false">
+
+              <div class="pp-step active" data-stepn="1">
+                <h3>Basic Info</h3>
+                <p class="sub">Tell us about your app or website.</p>
+                <div class="pp-field"><label>App / Website name <span class="req">*</span></label><input type="text" id="f_appName" placeholder="My Awesome App" autocomplete="off"><span class="err" id="e_appName"></span></div>
+                <div class="pp-grid2"><div class="pp-field"><label>Developer / Company name</label><input type="text" id="f_company" placeholder="Your name or studio" autocomplete="off"></div><div class="pp-field"><label>Contact email</label><input type="email" id="f_email" placeholder="support@example.com" autocomplete="off"><span class="err" id="e_email"></span></div></div>
+                <div class="pp-field"><label>Website URL</label><input type="url" id="f_websiteUrl" placeholder="https://example.com" autocomplete="off"></div>
+                <div class="pp-grid2"><div class="pp-field"><label>Country / Region</label><input type="text" id="f_country" placeholder="Egypt" autocomplete="off"></div>
+                  <div class="pp-field"><label>Effective date</label><input type="date" id="f_effective"></div></div>
+                <div class="pp-field"><label>Last updated date</label><input type="date" id="f_updated"></div>
+              </div>
+
+              <div class="pp-step" data-stepn="2">
+                <h3>Platform</h3>
+                <p class="sub">Where does your app or service run?</p>
+                <div class="pp-platforms"><label class="pp-platcard" style="font-weight:600;font-size:.86rem;padding:.5rem .7rem"><input type="checkbox" id="p_android"><span>Android app</span></label><label class="pp-platcard" style="font-weight:600;font-size:.86rem;padding:.5rem .7rem"><input type="checkbox" id="p_ios"><span>iOS app</span></label><label class="pp-platcard" style="font-weight:600;font-size:.86rem;padding:.5rem .7rem"><input type="checkbox" id="p_website"><span>Website</span></label></div>
+
+                <div class="pp-subblock collapsed" id="blk_android"><h4>Android details</h4>
+                  <div class="pp-grid2"><div class="pp-field"><label>Google Play link</label><input type="url" id="a_playLink" placeholder="https://play.google.com/..." autocomplete="off"></div><div class="pp-field"><label>Package name</label><input type="text" id="a_package" placeholder="com.example.app" autocomplete="off"></div></div>
+                  <div class="pp-check"><label class="pp-platcard" style="font-weight:600;font-size:.86rem;padding:.5rem .7rem"><input type="checkbox" id="a_playServices"><span>Google Play Services</span></label><label class="pp-platcard" style="font-weight:600;font-size:.86rem;padding:.5rem .7rem"><input type="checkbox" id="a_billing"><span>Google Play Billing</span></label><label class="pp-platcard" style="font-weight:600;font-size:.86rem;padding:.5rem .7rem"><input type="checkbox" id="a_admob"><span>AdMob</span></label><label class="pp-platcard" style="font-weight:600;font-size:.86rem;padding:.5rem .7rem"><input type="checkbox" id="a_firebase"><span>Firebase</span></label></div>
+                </div>
+                <div class="pp-subblock collapsed" id="blk_ios"><h4>iOS details</h4>
+                  <div class="pp-grid2"><div class="pp-field"><label>App Store link</label><input type="url" id="i_appStore" placeholder="https://apps.apple.com/..." autocomplete="off"></div><div class="pp-field"><label>Bundle ID</label><input type="text" id="i_bundle" placeholder="com.example.app" autocomplete="off"></div></div>
+                  <div class="pp-check"><label class="pp-platcard" style="font-weight:600;font-size:.86rem;padding:.5rem .7rem"><input type="checkbox" id="i_appleSignin"><span>Apple Sign-In</span></label><label class="pp-platcard" style="font-weight:600;font-size:.86rem;padding:.5rem .7rem"><input type="checkbox" id="i_storekit"><span>StoreKit purchases</span></label><label class="pp-platcard" style="font-weight:600;font-size:.86rem;padding:.5rem .7rem"><input type="checkbox" id="i_att"><span>App Tracking Transparency</span></label></div>
+                </div>
+                <div class="pp-subblock collapsed" id="blk_website"><h4>Website details</h4>
+                  <div class="pp-check"><label class="pp-platcard" style="font-weight:600;font-size:.86rem;padding:.5rem .7rem"><input type="checkbox" id="w_cookies"><span>Cookies</span></label><label class="pp-platcard" style="font-weight:600;font-size:.86rem;padding:.5rem .7rem"><input type="checkbox" id="w_forms"><span>Contact forms</span></label><label class="pp-platcard" style="font-weight:600;font-size:.86rem;padding:.5rem .7rem"><input type="checkbox" id="w_newsletter"><span>Newsletter</span></label><label class="pp-platcard" style="font-weight:600;font-size:.86rem;padding:.5rem .7rem"><input type="checkbox" id="w_analytics"><span>Analytics</span></label><label class="pp-platcard" style="font-weight:600;font-size:.86rem;padding:.5rem .7rem"><input type="checkbox" id="w_ads"><span>Ads</span></label></div>
+                </div>
+              </div>
+
+              <div class="pp-step" data-stepn="3">
+                <h3>Data Collection</h3>
+                <p class="sub">What information does your app collect?</p>
+                <label class="ic-switch" style="margin-bottom:1rem"><input type="checkbox" id="f_collectsData" checked><span class="ic-track"></span><span>My app collects data</span></label>
+                <div id="dataTypesWrap"><div class="pp-check" id="dataTypes"></div></div>
+              </div>
+
+              <div class="pp-step" data-stepn="4">
+                <h3>Third-Party Services</h3>
+                <p class="sub">Select the SDKs and services your app uses. Only selected services are named in the policy.</p>
+                <div class="pp-check" id="services"></div>
+              </div>
+
+              <div class="pp-step" data-stepn="5">
+                <h3>User Rights</h3>
+                <p class="sub">Choose the rights and compliance clauses that apply.</p>
+                <div class="pp-check">
+                  <label class="pp-platcard" style="font-weight:600;font-size:.85rem"><input type="checkbox" id="r_dataDeletion"><span>Users can request data deletion</span></label>
+                  <label class="pp-platcard" style="font-weight:600;font-size:.85rem"><input type="checkbox" id="r_accountDeletion"><span>Users can delete their account</span></label>
+                  <label class="pp-platcard" style="font-weight:600;font-size:.85rem"><input type="checkbox" id="r_contactSupport" checked><span>Contact support by email</span></label>
+                  <label class="pp-platcard" style="font-weight:600;font-size:.85rem"><input type="checkbox" id="r_optOutAds"><span>Opt out of personalized ads</span></label>
+                  <label class="pp-platcard" style="font-weight:600;font-size:.85rem"><input type="checkbox" id="r_disablePerms"><span>Disable permissions in settings</span></label>
+                  <label class="pp-platcard" style="font-weight:600;font-size:.85rem"><input type="checkbox" id="r_gdpr"><span>GDPR applies (EU/UK)</span></label>
+                  <label class="pp-platcard" style="font-weight:600;font-size:.85rem"><input type="checkbox" id="r_ccpa"><span>CCPA/CPRA applies (California)</span></label>
+                  <label class="pp-platcard" style="font-weight:600;font-size:.85rem"><input type="checkbox" id="r_childrenNotAllowed"><span>Not for children under 13</span></label>
+                  <label class="pp-platcard" style="font-weight:600;font-size:.85rem"><input type="checkbox" id="r_familyApp"><span>Children / family app</span></label>
+                </div>
+                <label class="ic-switch" style="margin-top:1rem"><input type="checkbox" id="f_shares"><span class="ic-track"></span><span>We share data with third parties</span></label>
+                <div class="pp-field" style="margin-top:1rem"><label>Data retention</label>
+                  <select id="f_retention">
+                    <option value="as long as your account is active or as needed to provide the service">While your account is active / as needed</option>
+                    <option value="only until you request its deletion">Until you request deletion</option>
+                    <option value="for up to 12 months, then it is deleted or anonymized">Up to 12 months</option>
+                    <option value="for up to 24 months, then it is deleted or anonymized">Up to 24 months</option>
+                    <option value="only for the duration of your session">Only for the session</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="pp-step" data-stepn="6">
+                <h3>Generate</h3>
+                <p class="sub">Your policy is ready on the right. Generate the store helpers and export below.</p>
+                <button class="btn btn-success" id="generateBtn" type="button" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg> <span>Generate Policy</span></button>
+              </div>
+
+              <div class="pp-nav">
+                <button class="btn btn-ghost" id="ppBack" type="button"><span>Back</span></button>
+                <span class="spacer"></span>
+                <button class="btn btn-primary" id="ppNext" type="button"><span>Next</span> &rarr;</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="pp-preview-col" id="ppPreviewWrap">
+            <div class="pp-preview">
+              <div class="pp-preview-head"><h3>Live preview</h3><div class="pp-badges" id="ppBadges"></div></div>
+              <div class="pp-doc" id="ppDoc" style="display:none"></div>
+              <div class="pp-empty" id="ppEmpty">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8M8 9h2"/></svg>
+                <p>Your privacy policy will appear here as you fill the form.</p>
+              </div>
+              <div class="pp-exports">
+                <button class="btn btn-primary" id="ex_copy" type="button" data-success-trigger disabled><span>Copy</span></button>
+                <button class="btn btn-ghost" id="ex_html" type="button" data-success-trigger disabled><span>HTML</span></button>
+                <button class="btn btn-ghost" id="ex_txt" type="button" data-success-trigger disabled><span>TXT</span></button>
+                <button class="btn btn-ghost" id="ex_md" type="button" data-success-trigger disabled><span>Markdown</span></button>
+                <button class="btn btn-ghost" id="ex_preview" type="button" disabled><span>Preview</span></button>
+                <button class="btn btn-ghost" id="ex_print" type="button" disabled><span>Print / PDF</span></button>
+                <button class="btn btn-ghost" id="ex_edit" type="button"><span>Edit answers</span></button>
+                <button class="btn btn-ghost" id="ex_reset" type="button"><span>Reset</span></button>
+              </div>
+            </div>
+            <div class="pp-trust" style="display:flex;gap:.5rem;align-items:center;margin-top:var(--sp-md);font-size:.82rem;color:var(--text-soft)">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>Your answers are processed in your browser and are not stored on our servers.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pp-disclaimer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+          <span>This generator provides a general privacy policy template and does not constitute legal advice. You are responsible for reviewing and ensuring the policy matches your actual data practices.</span>
+        </div>
+
+        <div id="helpers" style="display:none">
+          <div class="pp-layout" style="margin-top:var(--sp-lg)">
+            <div class="pp-helper" id="playHelper"></div>
+            <div class="pp-helper" id="appleHelper"></div>
+          </div>
+        </div>
+      </div>
+      <aside class="tl-next" id="tlNext" aria-live="polite" hidden></aside>
+    </section>
+  </div>
+</main>
+<noscript>
+</noscript>
+
+<script>window.__PP_PRESET="";</script>
+<script src="../privacy/engine0b5f.js?v=20261012" defer></script>
+<script defer src="../../assets/tool-success-popup5e1f.js?v=2"></script>
+</body>
+</html>
