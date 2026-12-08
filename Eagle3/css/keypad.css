@@ -1,0 +1,149 @@
+/* ============================================================
+   keypad.css — key grid, key variants, press feedback
+   ============================================================ */
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--gap);
+  margin-top: 2px;
+}
+
+/* ---------- base key ---------- */
+.key {
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--num-bg);
+  color: var(--num-ink);
+  font-family: var(--font-ui);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1;
+  height: 52px;
+  padding: 0;
+  cursor: pointer;
+  user-select: none;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--key-shadow);
+  transition: background var(--dur) var(--ease),
+              color var(--dur) var(--ease),
+              border-color var(--dur) var(--ease),
+              transform 90ms var(--ease),
+              box-shadow 90ms var(--ease);
+}
+
+.key:hover { border-color: var(--accent); }
+
+.key:active,
+.key.is-pressed {
+  transform: translateY(1px) scale(.975);
+  box-shadow: none;
+}
+
+.key:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- variants ---------- */
+.key-num {
+  background: var(--num-bg);
+  color: var(--num-ink);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.key-op {
+  background: var(--op-bg);
+  color: var(--op-ink);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.key-fn {
+  background: var(--fn-bg);
+  color: var(--fn-ink);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+
+.key-clear {
+  background: var(--clear-bg);
+  color: var(--clear-ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.key-eq {
+  background: var(--eq-bg);
+  color: var(--eq-ink);
+  border-color: transparent;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.key-eq:hover { filter: brightness(1.06); }
+
+/* ---------- memory strip keys ---------- */
+.key-mem {
+  height: 34px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  background: var(--surface-2);
+  color: var(--ink-dim);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.key-mem:hover { color: var(--accent); }
+.key-mem.is-active { color: var(--accent); border-color: var(--accent); }
+
+/* ---------- second-layer visual hint ---------- */
+.keypad.is-second .key-fn[data-alt] {
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 45%, var(--line));
+}
+
+/* ---------- pressed ripple ---------- */
+.key::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms var(--ease);
+}
+
+.key { position: relative; overflow: hidden; }
+.key.is-pressed::after { opacity: .12; transition: none; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 520px) {
+  .keypad { gap: 6px; }
+  .key { height: 46px; font-size: 15px; border-radius: 9px; }
+  .key-num { font-size: 17px; }
+  .key-op { font-size: 18px; }
+  .key-fn { font-size: 12px; }
+  .key-clear { font-size: 12px; }
+  .key-eq { font-size: 19px; }
+  .key-mem { height: 30px; font-size: 10px; }
+}
+
+@media (max-width: 380px) {
+  .keypad { gap: 5px; }
+  .key { height: 42px; font-size: 14px; }
+  .key-fn { font-size: 11px; }
+  .key-mem { height: 28px; font-size: 9px; letter-spacing: 0; }
+}
+
+@media (min-width: 900px) {
+  .key { height: 56px; }
+  .key-num { font-size: 20px; }
+}
