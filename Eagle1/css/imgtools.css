@@ -1,0 +1,86 @@
+/* ============================================================
+   Books Maker — imgtools.css
+   Images panel + stickers panel
+   ============================================================ */
+
+/* big primary button (add image from device) */
+.big-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; padding: 11px 12px; margin-bottom: 10px;
+  border-radius: var(--radius-sm); border: 1px solid transparent;
+  background: var(--accent); color: #fff;
+  font-size: 12.5px; font-weight: 800; cursor: pointer;
+  box-shadow: 0 8px 20px -10px var(--accent);
+  transition: transform .12s ease, filter .12s ease;
+}
+.big-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.big-btn:active { transform: translateY(0); }
+.big-btn svg { width: 17px; height: 17px; }
+
+/* media library cells */
+.media-cell {
+  position: relative; aspect-ratio: 1 / 1; overflow: hidden;
+  border-radius: var(--radius-xs); border: 1px solid var(--line);
+  background: var(--bg-3); cursor: pointer;
+  transition: border-color .12s ease, transform .12s ease;
+}
+.media-cell:hover { border-color: var(--accent); transform: translateY(-2px); }
+.media-cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.media-del {
+  position: absolute; top: 3px; inset-inline-end: 3px;
+  width: 18px; height: 18px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: rgba(10, 12, 18, .78); color: #fff;
+  border: 1px solid rgba(255, 255, 255, .22);
+  font-size: 13px; line-height: 1; font-weight: 700;
+  cursor: pointer; opacity: 0; transition: opacity .12s ease;
+}
+.media-cell:hover .media-del { opacity: 1; }
+.media-del:hover { background: #e5484d; border-color: #e5484d; }
+
+/* mask gallery */
+.mask-cell {
+  display: grid; place-items: center; padding: 6px;
+  border-radius: var(--radius-xs); border: 1px solid var(--line);
+  background: var(--bg-2); cursor: pointer;
+  transition: border-color .12s ease, background .12s ease;
+}
+.mask-cell:hover { border-color: var(--accent); background: var(--bg-3); }
+.mask-box {
+  width: 100%; aspect-ratio: 1 / 1;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2, #a29bfe));
+  opacity: .85;
+}
+
+/* image presets */
+.preset-cell {
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  padding: 8px 6px; border-radius: var(--radius-xs);
+  border: 1px solid var(--line); background: var(--bg-2);
+  cursor: pointer; transition: border-color .12s ease, background .12s ease;
+}
+.preset-cell:hover { border-color: var(--accent); background: var(--bg-3); }
+.preset-cell span { font-size: 10px; font-weight: 700; color: var(--txt-3); }
+.preset-box {
+  width: 100%; aspect-ratio: 4 / 3;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2, #a29bfe));
+  opacity: .85;
+}
+
+/* sticker category chips */
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+
+/* sticker cells */
+.sticker-cell {
+  font-size: 21px; line-height: 1;
+  display: grid; place-items: center;
+  aspect-ratio: 1 / 1;
+}
+
+/* small hint text */
+.panel-hint {
+  margin-top: 14px; padding: 9px 10px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-2); border: 1px dashed var(--line);
+  font-size: 10.5px; line-height: 1.6; color: var(--txt-3);
+}

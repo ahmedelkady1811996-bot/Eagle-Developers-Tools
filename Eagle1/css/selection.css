@@ -1,0 +1,163 @@
+/* ============================================================
+   Books Maker — selection.css
+   New selection frame, context menu, floating quick bar
+   ============================================================ */
+
+/* ---------- selection frame ---------- */
+.sel-box {
+  position: absolute; pointer-events: none; z-index: 400;
+  border: 1.5px solid var(--accent);
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.55), 0 0 0 4px rgba(108,92,231,.15);
+  animation: selIn .13s var(--ease-out);
+}
+.sel-box.multi {
+  border-style: dashed;
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.4);
+}
+@keyframes selIn { from { opacity: 0; transform: scale(.985); } to { opacity: 1; } }
+
+/* corner handles: crisp squares with a soft ring */
+.sel-handle {
+  position: absolute; width: 10px; height: 10px;
+  border-radius: 3px;
+  background: #fff;
+  border: 1.5px solid var(--accent);
+  pointer-events: auto; z-index: 402;
+  box-shadow: 0 1px 3px rgba(0,0,0,.35);
+  transition: transform .1s var(--ease), background .1s;
+}
+.sel-handle:hover { transform: scale(1.35); background: var(--accent); }
+.sel-handle[data-h="nw"] { cursor: nwse-resize; }
+.sel-handle[data-h="ne"] { cursor: nesw-resize; }
+.sel-handle[data-h="sw"] { cursor: nesw-resize; }
+.sel-handle[data-h="se"] { cursor: nwse-resize; }
+.sel-handle[data-h="n"] { cursor: ns-resize; }
+.sel-handle[data-h="s"] { cursor: ns-resize; }
+.sel-handle[data-h="w"] { cursor: ew-resize; }
+.sel-handle[data-h="e"] { cursor: ew-resize; }
+
+/* rotate knob with a stem */
+.sel-rot {
+  position: absolute; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--accent); border: 2px solid #fff;
+  cursor: grab; pointer-events: auto; z-index: 403;
+  box-shadow: 0 1px 4px rgba(0,0,0,.4);
+  transition: transform .1s var(--ease);
+}
+.sel-rot:hover { transform: scale(1.25); }
+.sel-rot:active { cursor: grabbing; }
+
+/* size badge */
+.sel-size {
+  position: absolute; padding: 2px 7px; border-radius: 5px;
+  font-size: 10px; font-weight: 700; letter-spacing: .2px;
+  background: var(--accent); color: #fff;
+  pointer-events: none; z-index: 404;
+  white-space: nowrap; font-variant-numeric: tabular-nums;
+  box-shadow: 0 2px 6px rgba(0,0,0,.3);
+}
+
+/* ---------- right-click context menu ---------- */
+.ctx-menu {
+  position: fixed; z-index: 9000; min-width: 208px;
+  padding: 6px; border-radius: 12px;
+  background: var(--bg-2);
+  border: 1px solid var(--line-2);
+  box-shadow: var(--shadow-lg);
+  animation: cmIn .12s var(--ease-out);
+  backdrop-filter: blur(14px);
+}
+@keyframes cmIn { from { opacity: 0; transform: translateY(-4px) scale(.98); } to { opacity: 1; } }
+
+.cm-item {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 14px; width: 100%; padding: 8px 10px;
+  border: 0; border-radius: 8px; background: transparent;
+  color: var(--txt); font: inherit; font-size: 12.5px; font-weight: 600;
+  text-align: start; cursor: pointer;
+  transition: background .12s, color .12s;
+}
+.cm-item:hover { background: var(--accent-soft); color: var(--accent-2); }
+.cm-item.danger { color: #ef4444; }
+.cm-item.danger:hover { background: rgba(239,68,68,.14); color: #ef4444; }
+.cm-lbl { flex: 1 1 auto; }
+.cm-key {
+  font-size: 10px; font-weight: 700; color: var(--txt-3);
+  padding: 1px 5px; border-radius: 4px; background: var(--bg-3);
+}
+.cm-sep { height: 1px; margin: 5px 6px; background: var(--line); }
+
+/* ---------- floating quick bar ---------- */
+.quick-bar {
+  position: fixed; z-index: 8900;
+  display: flex; align-items: center; gap: 2px;
+  padding: 4px; border-radius: 11px;
+  background: var(--bg-2);
+  border: 1px solid var(--line-2);
+  box-shadow: var(--shadow-lg);
+  animation: cmIn .12s var(--ease-out);
+}
+.qb-btn {
+  width: 28px; height: 28px; display: grid; place-items: center;
+  border: 0; border-radius: 7px; background: transparent;
+  color: var(--txt-2); font: inherit; font-size: 13px; font-weight: 700;
+  cursor: pointer; transition: background .12s, color .12s;
+}
+.qb-btn:hover { background: var(--accent-soft); color: var(--accent-2); }
+
+/* ---------- selection extras ---------- */
+.sel-wrap { position: absolute; pointer-events: none; }
+.sel-stem {
+  position: absolute; width: 1px;
+  background: var(--accent); opacity: .75;
+}
+.sel-lock {
+  position: absolute; width: 22px; height: 22px;
+  display: grid; place-items: center;
+  font-size: 11px; border-radius: 6px;
+  background: var(--bg-2); border: 1px solid var(--line-2);
+  box-shadow: var(--shadow-sm);
+}
+
+/* edge handles become slim pills, corners stay square */
+.sel-handle.h-n, .sel-handle.h-s {
+  width: 16px; height: 6px; border-radius: 3px;
+}
+.sel-handle.h-e, .sel-handle.h-w {
+  width: 6px; height: 16px; border-radius: 3px;
+}
+.sel-handle.h-n { margin-left: -3px; }
+.sel-handle.h-s { margin-left: -3px; }
+.sel-handle.h-e { margin-top: -3px; }
+.sel-handle.h-w { margin-top: -3px; }
+
+/* ---------- zoom menu ---------- */
+.zoom-menu {
+  position: fixed; z-index: 9000; min-width: 132px;
+  padding: 5px; border-radius: 11px;
+  background: var(--bg-2); border: 1px solid var(--line-2);
+  box-shadow: var(--shadow-lg);
+  animation: cmIn .12s var(--ease-out);
+}
+.zoom-menu button {
+  display: flex; justify-content: space-between; align-items: center;
+  width: 100%; padding: 7px 9px; border: 0; border-radius: 7px;
+  background: transparent; color: var(--txt);
+  font: inherit; font-size: 12px; font-weight: 600;
+  text-align: start; cursor: pointer;
+}
+.zoom-menu button:hover { background: var(--accent-soft); color: var(--accent-2); }
+.zoom-menu .zm-key { font-size: 10px; color: var(--txt-3); }
+
+/* ---------- props quick actions ---------- */
+.props-quick {
+  display: flex; flex-wrap: wrap; gap: 5px;
+  padding: 8px 0 10px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.props-quick .mini-btn { flex: 1 1 auto; text-align: center; white-space: nowrap; }
+.mini-btn.danger { color: #ef4444; border-color: rgba(239,68,68,.4); }
+.mini-btn.danger:hover { background: rgba(239,68,68,.14); color: #ef4444; }

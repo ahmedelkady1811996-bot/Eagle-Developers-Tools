@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- build: i18n ar/en complete -->
+<title>Books Maker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;800&family=Almarai:wght@300;400;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=Reem+Kufi:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/panels.css">
+<link rel="stylesheet" href="css/imgtools.css">
+<link rel="stylesheet" href="css/canvas.css">
+<link rel="stylesheet" href="css/selection.css">
+<link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+<div id="app" class="app" data-theme="dark" dir="rtl">
+
+  <!-- ============ TOP BAR ============ -->
+  <header class="topbar">
+    <div class="tb-group tb-left">
+      <button class="brand-btn" id="btnHome" title="Books Maker">
+        <span class="brand-mark">B</span>
+        <span class="brand-name">Books<span>Maker</span></span>
+      </button>
+      <div class="menu-wrap">
+        <button class="tb-btn" data-menu="file" data-i18n="menu.file">ملف</button>
+        <button class="tb-btn" data-menu="edit" data-i18n="menu.edit">تحرير</button>
+        <button class="tb-btn" data-menu="view" data-i18n="menu.view">عرض</button>
+        <button class="tb-btn" data-menu="insert" data-i18n="menu.insert">إدراج</button>
+        <button class="tb-btn" data-menu="page" data-i18n="menu.page">صفحة</button>
+      </div>
+      <input id="docTitle" class="doc-title" value="" data-i18n-ph="app.untitled" spellcheck="false">
+    </div>
+
+    <div class="tb-group tb-center">
+      <button class="icon-btn" id="btnUndo" title="Undo (Ctrl+Z)" data-i18n-title="menu.undo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+      <button class="icon-btn" id="btnRedo" title="Redo (Ctrl+Y)" data-i18n-title="menu.redo"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+      <span class="tb-sep"></span>
+      <div class="zoom-box">
+        <button class="icon-btn sm" id="btnZoomOut" title="Zoom out" data-i18n-title="menu.zoomOut"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <button class="zoom-val" id="zoomVal">100%</button>
+        <button class="icon-btn sm" id="btnZoomIn" title="Zoom in" data-i18n-title="menu.zoomIn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button class="icon-btn sm" id="btnZoomFit" title="Fit to screen" data-i18n-title="menu.fitScreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      </div>
+      <span class="tb-sep"></span>
+      <button class="icon-btn" id="btnGrid" title="Grid" data-i18n-title="menu.grid"><svg viewBox="0 0 24 24"><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></button>
+      <button class="icon-btn" id="btnRulers" title="Rulers" data-i18n-title="menu.rulers"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z"/><path d="M7 5v4M11 5v3M15 5v4M19 5v3"/></svg></button>
+      <button class="icon-btn" id="btnSnap" title="Smart guides" data-i18n-title="menu.snap"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="3"/></svg></button>
+    </div>
+
+    <div class="tb-group tb-right">
+      <button class="icon-btn" id="btnPreview" title="Preview" data-i18n-title="btn.preview"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      <button class="icon-btn" id="btnAI" title="AI assistant" data-i18n-title="panel.ai"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.5"/></svg></button>
+      <button class="icon-btn" id="btnTheme" title="Theme" data-i18n-title="btn.theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18" fill="currentColor" stroke="none"/></svg></button>
+      <button class="lang-btn" id="btnLang">AR</button>
+      <button class="btn-primary" id="btnExport">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+        <span data-i18n="btn.export">تصدير</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ MAIN BODY ============ -->
+  <div class="app-body">
+
+    <!-- icon rail -->
+    <nav class="rail" id="rail">
+      <button class="rail-btn active" data-panel="templates" title="Templates" data-i18n-title="rail.templates"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-i18n="rail.templates">قوالب</span></button>
+      <button class="rail-btn" data-panel="elements" title="Elements" data-i18n-title="rail.elements"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="4"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><path d="M8 14v6M5 17h6"/></svg><span data-i18n="rail.elements">عناصر</span></button>
+      <button class="rail-btn" data-panel="text" title="Text" data-i18n-title="rail.text"><svg viewBox="0 0 24 24"><path d="M5 6h14M12 6v13M9 19h6"/></svg><span data-i18n="rail.text">نص</span></button>
+      <button class="rail-btn" data-panel="images" title="Images" data-i18n-title="rail.images"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg><span data-i18n="rail.images">صور</span></button>
+      <button class="rail-btn" data-panel="stickers" title="Stickers" data-i18n-title="rail.stickers"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8Z"/></svg><span data-i18n="rail.stickers">استيكر</span></button>
+      <button class="rail-btn" data-panel="brand" title="Brand kit" data-i18n-title="rail.brand"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8Z"/></svg><span data-i18n="rail.brand">هوية</span></button>
+      <button class="rail-btn" data-panel="pages" title="Pages" data-i18n-title="rail.pages"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/></svg><span data-i18n="rail.pages">صفحات</span></button>
+      <button class="rail-btn" data-panel="ai" title="AI" data-i18n-title="rail.ai"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="3.5"/></svg><span data-i18n="rail.ai">AI</span></button>
+      <div class="rail-spacer"></div>
+      <button class="rail-btn" id="btnCollapse" title="Collapse" data-i18n-title="btn.collapse"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+    </nav>
+
+    <!-- sidebar panel -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <h2 id="panelTitle" data-i18n="panel.templates">Templates</h2>
+        <button class="icon-btn sm" id="btnClosePanel" title="Close" data-i18n-title="btn.close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="sidebar-body" id="panelBody"></div>
+    </aside>
+
+    <!-- workspace -->
+    <main class="workspace" id="workspace">
+      <div class="ruler-corner" id="rulerCorner"></div>
+      <div class="ruler ruler-h" id="rulerH"></div>
+      <div class="ruler ruler-v" id="rulerV"></div>
+      <div class="canvas-scroll" id="canvasScroll">
+        <div class="canvas-stage" id="canvasStage">
+          <div class="page-host" id="pageHost"></div>
+        </div>
+      </div>
+      <div class="guides-layer" id="guidesLayer"></div>
+      <div class="statusbar">
+        <span id="statusPage" data-i18n="status.page">Page</span>
+        <span class="sb-sep"></span>
+        <span id="statusZoom">100%</span>
+        <span class="sb-sep"></span>
+        <span id="statusSel" data-i18n="status.noSelection">Nothing selected</span>
+        <span class="sb-spacer"></span>
+        <span id="statusSave" class="save-state" data-i18n="status.saved">Saved</span>
+      </div>
+    </main>
+
+    <!-- properties panel -->
+    <aside class="props" id="props">
+      <div class="props-head">
+        <h2 id="propsTitle" data-i18n="props.page">Page properties</h2>
+      </div>
+      <div class="props-body" id="propsBody"></div>
+    </aside>
+  </div>
+
+  <!-- floating context toolbar -->
+  <div class="ctx-toolbar" id="ctxToolbar" hidden></div>
+
+  <!-- menus / modals / toast -->
+  <div class="menu-pop" id="menuPop" hidden></div>
+  <div class="modal-root" id="modalRoot" hidden></div>
+  <div class="toast-wrap" id="toastWrap"></div>
+  <div class="tooltip" id="tooltip" hidden></div>
+</div>
+
+<script src="js/util.js"></script>
+<script src="js/i18n-dict.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/fonts.js"></script>
+<script src="js/assets.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/state.js"></script>
+<script src="js/render.js"></script>
+<script src="js/interact.js"></script>
+<script src="js/textflow.js"></script>
+<script src="js/panels.js"></script>
+<script src="js/imgtools.js"></script>
+<script src="js/props.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/exporters.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/ctxmenu.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
