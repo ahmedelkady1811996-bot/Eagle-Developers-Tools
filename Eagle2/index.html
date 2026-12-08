@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<title>Eagle Notes</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/editor.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ================= Sidebar ================= -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">✦</div>
+      <div class="brand-text">
+        <strong>Eagle Notes</strong>
+        <span data-i18n="brandSub">ملاحظات ذكية</span>
+      </div>
+      <button class="icon-btn mobile-only" id="btnCloseSidebar" aria-label="close">✕</button>
+    </div>
+
+    <button class="btn-new" id="btnNew">
+      <span class="plus">+</span>
+      <span data-i18n="newNote">ملاحظة جديدة</span>
+    </button>
+
+    <nav class="nav" id="navViews">
+      <button class="nav-item active" data-view="all">
+        <span class="ni">🗒️</span><span data-i18n="allNotes">كل الملاحظات</span>
+        <b class="count" data-count="all">0</b>
+      </button>
+      <button class="nav-item" data-view="pinned">
+        <span class="ni">📌</span><span data-i18n="pinned">المثبتة</span>
+        <b class="count" data-count="pinned">0</b>
+      </button>
+      <button class="nav-item" data-view="fav">
+        <span class="ni">⭐</span><span data-i18n="favorites">المفضلة</span>
+        <b class="count" data-count="fav">0</b>
+      </button>
+      <button class="nav-item" data-view="trash">
+        <span class="ni">🗑️</span><span data-i18n="trash">المهملات</span>
+        <b class="count" data-count="trash">0</b>
+      </button>
+    </nav>
+
+    <div class="side-section">
+      <div class="side-head">
+        <span data-i18n="folders">المجلدات</span>
+        <button class="mini-btn" id="btnAddFolder" title="+">+</button>
+      </div>
+      <div class="chips" id="folderList"></div>
+    </div>
+
+    <div class="side-section">
+      <div class="side-head">
+        <span data-i18n="tags">الوسوم</span>
+        <button class="mini-btn" id="btnAddTag" title="+">+</button>
+      </div>
+      <div class="chips" id="tagList"></div>
+    </div>
+
+    <div class="side-foot">
+      <button class="icon-btn" id="btnTheme" title="theme">🌙</button>
+      <button class="icon-btn" id="btnLang" title="lang">EN</button>
+      <button class="icon-btn" id="btnDir" title="dir">RTL</button>
+      <button class="icon-btn" id="btnExportAll" title="export">⬇</button>
+    </div>
+  </aside>
+
+  <!-- ================= Notes list ================= -->
+  <section class="list-panel" id="listPanel">
+    <header class="list-head">
+      <button class="icon-btn mobile-only" id="btnOpenSidebar">☰</button>
+      <div class="search-wrap">
+        <span class="s-ico">🔍</span>
+        <input id="search" type="search" data-i18n-ph="searchPh" placeholder="ابحث في الملاحظات…">
+        <button class="icon-btn tiny" id="btnClearSearch">✕</button>
+      </div>
+    </header>
+    <div class="list-tools">
+      <select id="sortBy" class="select">
+        <option value="updated" data-i18n="sortUpdated">آخر تعديل</option>
+        <option value="created" data-i18n="sortCreated">تاريخ الإنشاء</option>
+        <option value="title" data-i18n="sortTitle">العنوان</option>
+      </select>
+      <button class="icon-btn tiny" id="btnViewMode" title="view">▤</button>
+    </div>
+    <div class="notes-list" id="notesList"></div>
+    <div class="list-empty" id="listEmpty" hidden>
+      <div class="empty-ico">🗒️</div>
+      <p data-i18n="emptyList">لا توجد ملاحظات بعد</p>
+    </div>
+  </section>
+
+  <!-- ================= Editor ================= -->
+  <main class="editor-panel" id="editorPanel">
+    <div class="editor-empty" id="editorEmpty">
+      <div class="empty-ico big">✦</div>
+      <h2 data-i18n="welcome">مرحبًا بك في Eagle Notes</h2>
+      <p data-i18n="welcomeSub">اختر ملاحظة أو أنشئ واحدة جديدة</p>
+      <button class="btn-primary" id="btnNew2" data-i18n="newNote">ملاحظة جديدة</button>
+    </div>
+
+    <div class="editor-wrap" id="editorWrap" hidden>
+      <header class="editor-head">
+        <button class="icon-btn mobile-only" id="btnBackList">←</button>
+        <input class="title-input" id="noteTitle" placeholder="عنوان الملاحظة">
+        <div class="head-actions">
+          <button class="icon-btn" id="btnPin" title="pin">📌</button>
+          <button class="icon-btn" id="btnFav" title="fav">⭐</button>
+          <button class="icon-btn" id="btnSketch" title="sketch">✏️</button>
+          <button class="icon-btn" id="btnImage" title="image">🖼️</button>
+          <button class="icon-btn" id="btnExport" title="export">⬇</button>
+          <button class="icon-btn danger" id="btnDelete" title="delete">🗑️</button>
+        </div>
+      </header>
+
+      <div class="toolbar" id="toolbar">
+        <div class="tb-group">
+          <button class="tb" data-cmd="undo" title="Undo">↶</button>
+          <button class="tb" data-cmd="redo" title="Redo">↷</button>
+        </div>
+        <div class="tb-group">
+          <button class="tb" data-cmd="bold" title="Bold"><b>B</b></button>
+          <button class="tb" data-cmd="italic" title="Italic"><i>I</i></button>
+          <button class="tb" data-cmd="underline" title="Underline"><u>U</u></button>
+          <button class="tb" data-cmd="strikeThrough" title="Strike"><s>S</s></button>
+          <button class="tb" data-cmd="hilite" title="Highlight">🖍</button>
+          <button class="tb" data-cmd="foreColor" title="Color">A</button>
+        </div>
+        <div class="tb-group">
+          <select class="tb-select" id="blockSelect">
+            <option value="p" data-i18n="blkP">نص</option>
+            <option value="h1" data-i18n="blkH1">عنوان 1</option>
+            <option value="h2" data-i18n="blkH2">عنوان 2</option>
+            <option value="h3" data-i18n="blkH3">عنوان 3</option>
+            <option value="blockquote" data-i18n="blkQuote">اقتباس</option>
+            <option value="pre" data-i18n="blkCode">كود</option>
+          </select>
+        </div>
+        <div class="tb-group">
+          <button class="tb" data-cmd="insertUnorderedList" title="Bullets">•</button>
+          <button class="tb" data-cmd="insertOrderedList" title="Numbers">1.</button>
+          <button class="tb" data-cmd="checklist" title="Checklist">☑</button>
+        </div>
+        <div class="tb-group">
+          <button class="tb" data-cmd="justifyRight" title="Right">⇥</button>
+          <button class="tb" data-cmd="justifyCenter" title="Center">↔</button>
+          <button class="tb" data-cmd="justifyLeft" title="Left">⇤</button>
+        </div>
+        <div class="tb-group">
+          <button class="tb" data-cmd="createLink" title="Link">🔗</button>
+          <button class="tb" data-cmd="hr" title="Divider">—</button>
+          <button class="tb" data-cmd="removeFormat" title="Clear">⌫</button>
+        </div>
+      </div>
+
+      <div class="editor-scroll">
+        <div class="editor" id="editor" contenteditable="true" spellcheck="true"></div>
+      </div>
+
+      <footer class="editor-foot">
+        <span id="noteMeta">—</span>
+        <span id="saveState" class="save-state">✓</span>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-card">
+    <h3 id="modalTitle">…</h3>
+    <input id="modalInput" class="modal-input" type="text">
+    <div class="modal-actions">
+      <button class="btn-ghost" id="modalCancel" data-i18n="cancel">إلغاء</button>
+      <button class="btn-primary" id="modalOk" data-i18n="ok">موافق</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<input type="file" id="fileImage" accept="image/*" hidden>
+
+<script src="js/state/store.js"></script>
+<script src="js/state/notes.js"></script>
+<script src="js/ui/i18n.js"></script>
+<script src="js/ui/theme.js"></script>
+<script src="js/ui/sidebar.js"></script>
+<script src="js/ui/list.js"></script>
+<script src="js/ui/editor.js"></script>
+<script src="js/ui/draw.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
